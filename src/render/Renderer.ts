@@ -78,4 +78,12 @@ export class Renderer {
   public getContext(): CanvasRenderingContext2D {
     return this.ctx;
   }
+
+  public getWidth(): number {
+    return window.innerWidth;
+  }
+
+  public getHeight(): number {
+    return window.innerHeight;
+  }
 }
