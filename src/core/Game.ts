@@ -1,0 +1,67 @@
+import { Renderer } from "../render/Renderer";
+
+export class Game {
+  private renderer: Renderer;
+  private lastTime: number = 0;
+  private accumulator: number = 0;
+  private readonly TICKS_PER_SECOND = 60;
+  private readonly dt = 1 / this.TICKS_PER_SECOND;
+  private isRunning: boolean = false;
+
+  private updateCount: number = 0;
+  private lastFpsUpdate: number = 0;
+
+  constructor(renderer: Renderer) {
+    this.renderer = renderer;
+  }
+
+  public start(): void {
+    if (this.isRunning) return;
+    this.isRunning = true;
+    this.lastTime = performance.now();
+    requestAnimationFrame(this.loop.bind(this));
+    console.log("Game started");
+  }
+
+  private loop(currentTime: number): void {
+    if (!this.isRunning) return;
+
+    // Calculate frame time in seconds
+    let frameTime = (currentTime - this.lastTime) / 1000;
+    this.lastTime = currentTime;
+
+    // Prevent "spiral of death" by capping frame time
+    if (frameTime > 0.25) {
+      frameTime = 0.25;
+    }
+
+    this.accumulator += frameTime;
+
+    while (this.accumulator >= this.dt) {
+      this.update(this.dt);
+      this.accumulator -= this.dt;
+      this.updateCount++;
+    }
+
+    const interpolation = this.accumulator / this.dt;
+    this.draw(interpolation);
+
+    // Track effective update rate
+    if (currentTime - this.lastFpsUpdate > 1000) {
+      console.log(`Update rate: ${this.updateCount}Hz`);
+      this.updateCount = 0;
+      this.lastFpsUpdate = currentTime;
+    }
+
+    requestAnimationFrame(this.loop.bind(this));
+  }
+
+  private update(_dt: number): void {
+    // Game logic goes here
+  }
+
+  private draw(_interpolation: number): void {
+    this.renderer.clear();
+    // Render game objects with interpolation
+  }
+}
