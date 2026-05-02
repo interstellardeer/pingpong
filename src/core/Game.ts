@@ -1,7 +1,12 @@
 import { Renderer } from "../render/Renderer";
+import { Input } from "./Input";
+import { AudioManager } from "../audio/AudioManager";
 
 export class Game {
   private renderer: Renderer;
+  private input: Input;
+  private audio: AudioManager;
+
   private lastTime: number = 0;
   private accumulator: number = 0;
   private readonly TICKS_PER_SECOND = 60;
@@ -13,6 +18,8 @@ export class Game {
 
   constructor(renderer: Renderer) {
     this.renderer = renderer;
+    this.input = new Input();
+    this.audio = new AudioManager();
   }
 
   public start(): void {
@@ -57,11 +64,27 @@ export class Game {
   }
 
   private update(_dt: number): void {
-    // Game logic goes here
+    // Test: Log mouse position and play sound on click
+    if (this.input.isKeyDown('Space')) {
+      console.log('Space pressed');
+      this.audio.playTestSound();
+    }
   }
 
   private draw(_interpolation: number): void {
     this.renderer.clear();
-    // Render game objects with interpolation
+    
+    // Draw a "paddle" following the mouse for verification
+    const normalizedY = this.input.getNormalizedVerticalPos(this.renderer.getHeight());
+    
+    const ctx = this.renderer.getContext();
+    ctx.fillStyle = '#fff';
+    
+    const w = this.renderer.xToPX(2);
+    const h = this.renderer.yToPX(15);
+    const x = this.renderer.xToPX(5);
+    const y = this.renderer.yToPX(normalizedY - 7.5);
+    
+    ctx.fillRect(x, y, w, h);
   }
 }
