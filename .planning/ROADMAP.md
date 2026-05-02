@@ -20,7 +20,7 @@
   1. The game loop maintains a stable update rate (60Hz) independent of frame rate.
   2. A blank game canvas is rendered and scales to the browser window.
 **Plans**: 2 plans
-- [ ] 01-01-PLAN.md — Foundation: Environment & Canvas Surface
+- [x] 01-01-PLAN.md — Foundation: Environment & Canvas Surface
 - [ ] 01-02-PLAN.md — Foundation: Heartbeat & Interaction
 
 ### Phase 2: Physics & Collisions
@@ -96,7 +96,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/2 | Planned | - |
+| 1. Foundation | 1/2 | In Progress | - |
 | 2. Physics & Collisions | 0/1 | Not started | - |
 | 3. Scoring & Match Flow | 0/1 | Not started | - |
 | 4. Interface & Navigation | 0/1 | Not started | - |
