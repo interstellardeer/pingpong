@@ -28,7 +28,19 @@
 - Complex physics (gravity, non-rectangular paddles).
 
 ## Traceability
-*To be populated by roadmap creation*
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| GAME-01 | Phase 1 | Pending |
+| GAME-02 | Phase 2 | Pending |
+| GAME-03 | Phase 6 | Pending |
+| GAME-04 | Phase 5 | Pending |
+| GAME-05 | Phase 3 | Pending |
+| META-01 | Phase 7 | Pending |
+| META-02 | Phase 7 | Pending |
+| META-03 | Phase 8 | Pending |
+| UI-01 | Phase 4 | Pending |
+| UI-02 | Phase 8 | Pending |
 
 ---
 *Last updated: 2026-05-02*
